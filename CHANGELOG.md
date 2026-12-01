@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.2 — 2026-12-01
+- Every version is now tagged on GitHub (v0.1.2 and on) and has a release, so the version history is easy to browse.
+
 ## 0.1.1 — 2026-11-30
 - Published online at https://lance6x5.github.io/glyph/ (GitHub Pages), as well as running from this folder.
 - The source is kept on GitHub and synced automatically after every change.
