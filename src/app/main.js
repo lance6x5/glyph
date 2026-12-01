@@ -8,7 +8,7 @@ import { toSvg, toCanvas, canvasToPng, scanContrast, moduleScale } from "../qr/r
 import * as P from "../qr/payloads.js";
 import { getDetector, readFile, startCamera } from "./scan.js";
 
-export const APP_VERSION = "0.1.0";
+export const APP_VERSION = "0.1.1";
 
 const SETTINGS_KEY = "glyph.settings.v1";
 const CONTENTS_KEY = "glyph.contents.v1";

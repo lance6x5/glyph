@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1 — 2026-11-30
+- Published online at https://lance6x5.github.io/glyph/ (GitHub Pages), as well as running from this folder.
+- The source is kept on GitHub and synced automatically after every change.
+
 ## 0.1.0 — 2026-11-30
 - First version: make QR codes for text, links, Wi-Fi networks, contact cards (vCard 3.0), email, phone calls and text messages, with a live preview as you type. The code holds your content directly: no tracking redirect, no ads, nothing that expires.
 - A QR encoder written from the ISO/IEC 18004 standard: numeric, alphanumeric and UTF-8 byte modes mixed for the smallest code, versions 1–40, error correction L/M/Q/H, and the best of the eight masks.

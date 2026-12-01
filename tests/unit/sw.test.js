@@ -68,11 +68,12 @@ test("the page's Content Security Policy allows this origin only", () => {
 
 test("versions agree", () => {
   const pkg = JSON.parse(read("package.json"));
-  assert.equal(pkg.version, "0.1.0");
+  assert.match(pkg.version, /^\d+\.\d+\.\d+$/);
   assert.match(read("src/app/main.js"), new RegExp(`APP_VERSION = "${pkg.version}"`));
   const first = read("CHANGELOG.md").split("\n").slice(0, 3);
   assert.deepEqual(first.slice(0, 2), ["# Changelog", ""]);
-  assert.equal(first[2], `## ${pkg.version} — 2026-11-30`);
+  assert.match(first[2], /^## (\d+\.\d+\.\d+) — \d{4}-\d{2}-\d{2}$/);
+  assert.equal(first[2].split(" ")[1], pkg.version);
 });
 
 test("every first-party file starts with the copyright header", () => {

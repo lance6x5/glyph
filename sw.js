@@ -8,7 +8,7 @@
 /* eslint-env serviceworker */
 
 // Bump when the app's files change.
-const VERSION = "0.1.0";
+const VERSION = "0.1.1";
 const SHELL = `glyph-shell-${VERSION}`;
 
 // PRECACHE-START (tests/unit/sw.test.js checks this matches the files on disk)
