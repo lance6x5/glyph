@@ -1,0 +1,6 @@
+<!-- Glyph · © 2026 Silverlight DevTech. All rights reserved. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 29 29">
+  <rect x="-4" y="-4" width="29" height="29" fill="#F4F5F2"/>
+  <path fill="#14181F" fill-rule="evenodd" d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3zM0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2z"/>
+  <path fill="#00739F" d="M9 0h2v2H9zM9 4h3v2H9zM8 8h2v2H8zM12 8h3v2h-3zM17 9h4v2h-4zM9 12h2v3H9zM13 12h2v2h-2zM12 16h3v2h-3zM17 14h2v3h-2zM9 18h2v3H9zM16 19h5v2h-5z"/>
+</svg>

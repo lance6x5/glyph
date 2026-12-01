@@ -1,0 +1,8 @@
+# Glyph · © 2026 Silverlight DevTech. All rights reserved.
+dist/
+.cert/
+node_modules/
+# Throwaway browser profiles from the headless tests
+.test-profile*/
+*-test-profile/
+.claude/

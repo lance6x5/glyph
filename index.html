@@ -1,0 +1,253 @@
+<!doctype html>
+<!-- Glyph · © 2026 Silverlight DevTech. All rights reserved. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F4F5F2">
+  <!-- Nothing at runtime leaves this device: no third-party origins at all. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; style-src 'self'; script-src 'self'; connect-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="author" content="Silverlight DevTech">
+  <meta name="copyright" content="© 2026 Silverlight DevTech. All rights reserved.">
+  <meta name="description" content="Make and read QR codes privately, on your device. No tracking redirects, no ads, no codes that expire.">
+  <title>Glyph: private QR codes</title>
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="src/ui/styles.css">
+  <script type="module" src="src/app/main.js"></script>
+</head>
+<body>
+
+<!-- Shown only if src/app/main.js never runs, e.g. when index.html is opened
+     straight from the folder (file://), where browsers block module scripts. -->
+<div class="boot-error" id="boot-error" role="alert">
+  <p><strong>The app didn't load.</strong></p>
+  <p>It has to be opened through a web server, not by opening index.html from the folder.
+    Double-click <code>start.cmd</code> in the project folder, or run <code>node scripts/serve.mjs --open</code>.</p>
+</div>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <svg class="mark" viewBox="0 0 21 21" aria-hidden="true" focusable="false">
+      <path class="mark-finder" d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3zM0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2z" fill-rule="evenodd"/>
+      <path class="mark-data" d="M9 0h2v2H9zM9 4h3v2H9zM8 8h2v2H8zM12 8h3v2h-3zM17 9h4v2h-4zM9 12h2v3H9zM13 12h2v2h-2zM12 16h3v2h-3zM17 14h2v3h-2zM9 18h2v3H9zM16 19h5v2h-5z"/>
+    </svg>
+    <div>
+      <h1>Glyph</h1>
+      <p class="byline">Private QR codes, made and read on this device</p>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="What to do">
+    <button class="tab" role="tab" id="tab-make" aria-controls="panel-make" aria-selected="true" type="button">Make a code</button>
+    <button class="tab" role="tab" id="tab-read" aria-controls="panel-read" aria-selected="false" tabindex="-1" type="button">Read a code</button>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- ═══ Make ═══ -->
+<section class="panel make" id="panel-make" role="tabpanel" aria-labelledby="tab-make">
+  <form class="make-form" id="make-form" novalidate>
+    <fieldset class="kinds">
+      <legend>What should the code hold?</legend>
+      <div class="kind-row">
+        <label class="kind"><input type="radio" name="kind" value="text" checked><span>Text</span></label>
+        <label class="kind"><input type="radio" name="kind" value="url"><span>Link</span></label>
+        <label class="kind"><input type="radio" name="kind" value="wifi"><span>Wi-Fi</span></label>
+        <label class="kind"><input type="radio" name="kind" value="vcard"><span>Contact</span></label>
+        <label class="kind"><input type="radio" name="kind" value="email"><span>Email</span></label>
+        <label class="kind"><input type="radio" name="kind" value="phone"><span>Phone</span></label>
+        <label class="kind"><input type="radio" name="kind" value="sms"><span>Text message</span></label>
+      </div>
+    </fieldset>
+
+    <div class="kind-fields" data-kind="text">
+      <label class="field"><span>Text</span>
+        <textarea name="text" rows="4" placeholder="Anything: a note, a code, a few lines"></textarea></label>
+    </div>
+
+    <div class="kind-fields" data-kind="url" hidden>
+      <label class="field"><span>Web address</span>
+        <input name="url" type="url" inputmode="url" autocomplete="url" spellcheck="false" placeholder="example.com/page"></label>
+      <p class="hint">The code holds this address itself, with no redirect in between, so it works for as long as the page does.</p>
+    </div>
+
+    <div class="kind-fields" data-kind="wifi" hidden>
+      <label class="field"><span>Network name (SSID)</span>
+        <input name="ssid" autocomplete="off" spellcheck="false"></label>
+      <label class="field"><span>Security</span>
+        <select name="security">
+          <option value="WPA">WPA, WPA2 or WPA3 (most networks)</option>
+          <option value="WEP">WEP (old)</option>
+          <option value="nopass">None (open network)</option>
+        </select></label>
+      <label class="field" data-needs-password><span>Password</span>
+        <span class="with-button">
+          <input name="password" type="password" autocomplete="off" spellcheck="false">
+          <button class="btn small" type="button" data-reveal="password" aria-pressed="false">Show</button>
+        </span></label>
+      <label class="check"><input type="checkbox" name="hidden"><span>Hidden network (doesn't broadcast its name)</span></label>
+    </div>
+
+    <div class="kind-fields" data-kind="vcard" hidden>
+      <div class="pair">
+        <label class="field"><span>First name</span><input name="first" autocomplete="off"></label>
+        <label class="field"><span>Last name</span><input name="last" autocomplete="off"></label>
+      </div>
+      <div class="pair">
+        <label class="field"><span>Organization</span><input name="org" autocomplete="off"></label>
+        <label class="field"><span>Job title</span><input name="title" autocomplete="off"></label>
+      </div>
+      <div class="pair">
+        <label class="field"><span>Phone</span><input name="vphone" type="tel" autocomplete="off"></label>
+        <label class="field"><span>Email</span><input name="vemail" type="email" autocomplete="off" spellcheck="false"></label>
+      </div>
+      <label class="field"><span>Website</span><input name="vurl" type="url" inputmode="url" autocomplete="off" spellcheck="false"></label>
+      <details class="more">
+        <summary>Address and note</summary>
+        <label class="field"><span>Street</span><input name="street" autocomplete="off"></label>
+        <div class="pair">
+          <label class="field"><span>City</span><input name="city" autocomplete="off"></label>
+          <label class="field"><span>State or region</span><input name="region" autocomplete="off"></label>
+        </div>
+        <div class="pair">
+          <label class="field"><span>Postal code</span><input name="postcode" autocomplete="off"></label>
+          <label class="field"><span>Country</span><input name="country" autocomplete="off"></label>
+        </div>
+        <label class="field"><span>Note</span><textarea name="note" rows="2"></textarea></label>
+      </details>
+    </div>
+
+    <div class="kind-fields" data-kind="email" hidden>
+      <label class="field"><span>To</span><input name="to" type="email" multiple autocomplete="off" spellcheck="false" placeholder="name@example.com"></label>
+      <label class="field"><span>Subject</span><input name="subject" autocomplete="off"></label>
+      <label class="field"><span>Message</span><textarea name="body" rows="3"></textarea></label>
+    </div>
+
+    <div class="kind-fields" data-kind="phone" hidden>
+      <label class="field"><span>Phone number</span><input name="phone" type="tel" autocomplete="off" placeholder="+1 555 010 0199"></label>
+      <p class="hint">Include the country code (like +44) so it dials from anywhere.</p>
+    </div>
+
+    <div class="kind-fields" data-kind="sms" hidden>
+      <label class="field"><span>Phone number</span><input name="smsto" type="tel" autocomplete="off" placeholder="+1 555 010 0199"></label>
+      <label class="field"><span>Message</span><textarea name="message" rows="3"></textarea></label>
+    </div>
+
+  </form>
+
+  <div class="preview" aria-live="off">
+    <div class="code-frame" id="code-frame">
+      <div class="code" id="code"></div>
+      <p class="empty" id="empty">Start typing and the code appears here.</p>
+    </div>
+    <p class="code-info mono" id="code-info"></p>
+    <p class="error" id="make-error" role="alert" hidden></p>
+    <div class="actions" id="make-actions">
+      <button class="btn primary" type="button" id="dl-png">Download PNG</button>
+      <button class="btn" type="button" id="dl-svg">Download SVG</button>
+      <button class="btn" type="button" id="copy-img">Copy image</button>
+      <button class="btn" type="button" id="share" hidden>Share…</button>
+      <button class="btn" type="button" id="print-card" hidden>Print Wi-Fi card</button>
+    </div>
+    <p class="status" id="make-status" role="status"></p>
+    <details class="inside">
+      <summary>What's inside the code</summary>
+      <pre class="payload mono" id="payload"></pre>
+      <button class="btn small" type="button" id="copy-payload">Copy this text</button>
+    </details>
+  </div>
+
+  <!-- Outside the form element so phones show the preview first, but part of the form. -->
+  <details class="options" id="options">
+    <summary>Look, size and error correction</summary>
+    <div class="pair">
+      <label class="field"><span>Error correction</span>
+        <select form="make-form" name="ecc">
+          <option value="L">Low: 7% can be damaged</option>
+          <option value="M" selected>Medium: 15%</option>
+          <option value="Q">Quartile: 25%</option>
+          <option value="H">High: 30%</option>
+        </select></label>
+      <label class="field"><span>Quiet zone (modules)</span>
+        <input form="make-form" name="margin" type="number" min="0" max="16" step="1" value="4" inputmode="numeric"></label>
+    </div>
+    <div class="pair">
+      <label class="field"><span>PNG size (pixels)</span>
+        <input form="make-form" name="px" type="number" min="64" max="4096" step="1" value="1024" inputmode="numeric"></label>
+      <label class="field"><span>Caption under the code</span>
+        <input form="make-form" name="caption" autocomplete="off" maxlength="60" placeholder="Optional, e.g. the network name"></label>
+    </div>
+    <div class="pair colors">
+      <label class="field color"><span>Code color</span><input form="make-form" name="fg" type="color" value="#14181f"></label>
+      <label class="field color"><span>Background</span><input form="make-form" name="bg" type="color" value="#ffffff"></label>
+    </div>
+    <p class="contrast" id="contrast" role="status"></p>
+    <label class="check"><input form="make-form" type="checkbox" name="remember"><span>Remember what I type on this device, passwords included</span></label>
+    <p class="hint">Off: only your choices here (type, colors, size) are kept, in this browser's storage. Nothing is sent anywhere either way.</p>
+  </details>
+</section>
+
+<!-- ═══ Read ═══ -->
+<section class="panel read" id="panel-read" role="tabpanel" aria-labelledby="tab-read" hidden>
+  <p class="support" id="support" role="status"></p>
+  <div class="actions read-actions">
+    <button class="btn primary" type="button" id="scan-start">Scan with the camera</button>
+    <label class="btn" id="file-label">Open an image…<input type="file" id="file" accept="image/*" class="visually-hidden"></label>
+  </div>
+  <p class="hint" id="drop-hint">You can also drop or paste a picture of a code here. It's read on this device.</p>
+
+  <div class="camera" id="camera" hidden>
+    <video id="video" playsinline muted aria-label="Camera view"></video>
+    <div class="camera-bar">
+      <span id="camera-status" role="status">Point the camera at a code.</span>
+      <button class="btn chrome" type="button" id="scan-stop">Stop camera</button>
+    </div>
+  </div>
+
+  <p class="error" id="read-error" role="alert" hidden></p>
+
+  <article class="result" id="result" hidden aria-labelledby="result-title">
+    <h2 id="result-title" tabindex="-1">Text</h2>
+    <div class="link" id="result-link" hidden>
+      <p class="link-label">This link goes to</p>
+      <p class="host" id="result-host"></p>
+      <p class="href mono" id="result-href"></p>
+      <ul class="warnings" id="result-warnings"></ul>
+      <p class="hint">Glyph never opens links by itself. Check the site name above before you open it.</p>
+    </div>
+    <dl class="fields" id="result-fields"></dl>
+    <div class="actions">
+      <button class="btn" type="button" id="copy-result">Copy text</button>
+      <a class="btn" id="open-link" hidden target="_blank" rel="noopener noreferrer">Open link</a>
+    </div>
+    <details class="inside">
+      <summary>Exactly what the code says</summary>
+      <pre class="payload mono" id="result-raw"></pre>
+    </details>
+  </article>
+</section>
+
+<footer class="footer">
+  <p>Glyph makes codes that hold your content directly: no tracking redirects, no ads, nothing that expires.
+    Everything happens in this browser; nothing you type or scan is sent anywhere.</p>
+  <p>© 2026 Silverlight DevTech. All rights reserved. <span class="mono" id="version"></span></p>
+</footer>
+</main>
+
+<!-- Filled in and shown only when printing a Wi-Fi card. -->
+<section class="wifi-card" id="wifi-card" aria-hidden="true">
+  <h2>Wi-Fi</h2>
+  <div class="wifi-card-code" id="wifi-card-code"></div>
+  <dl>
+    <dt>Network</dt><dd id="wifi-card-ssid"></dd>
+    <dt id="wifi-card-pass-label">Password</dt><dd class="mono" id="wifi-card-pass"></dd>
+  </dl>
+  <p>Point your phone's camera at the code to join.</p>
+</section>
+</body>
+</html>

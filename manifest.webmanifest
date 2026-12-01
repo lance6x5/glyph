@@ -1,0 +1,13 @@
+{
+  "name": "Glyph: private QR codes",
+  "short_name": "Glyph",
+  "description": "Make and read QR codes privately, on your device.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F4F5F2",
+  "theme_color": "#F4F5F2",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
