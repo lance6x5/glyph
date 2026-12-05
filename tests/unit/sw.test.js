@@ -82,7 +82,7 @@ test("every first-party file starts with the copyright header", () => {
   const files = [];
   const walk = (/** @type {string} */ dir) => {
     for (const e of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
-      if ([".git", "dist", ".cert", "node_modules", ".claude"].includes(e.name)) continue;
+      if ([".git", "dist", ".cert", "node_modules"].includes(e.name)) continue;
       const rel = dir ? `${dir}/${e.name}` : e.name;
       if (e.isDirectory()) walk(rel);
       else if (!skip.has(rel) && /\.(js|mjs|css|html|svg|ps1|cmd|command)$|^\.gitignore$/.test(rel)) files.push(rel);
